@@ -1,0 +1,29 @@
+# Maintainer: Farhad Irani <farhad@farhadirani.com>
+pkgname=freecell
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Microsoft FreeCell in four card series, one drawn in the Omarchy theme'
+arch=('x86_64' 'aarch64')
+url='https://github.com/DrNo4/freecell'
+license=('MIT')
+options=('!debug')
+depends=('hicolor-icon-theme' 'qt6-base' 'qt6-declarative' 'qt6-multimedia' 'qt6-multimedia-ffmpeg' 'qt6-svg' 'qt6-wayland')
+makedepends=('cmake' 'gcc' 'make')
+checkdepends=('ttf-dejavu')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('f40a0e219339a67d1139ba88d6b0d2702e03c2cbcacf938744251e9cdde2f755')
+
+build() {
+  cd "$srcdir/$pkgname-$pkgver"
+  ./bin/build
+}
+
+check() {
+  cd "$srcdir/$pkgname-$pkgver"
+  ctest --test-dir build --output-on-failure --no-tests=error
+}
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+  DESTDIR="$pkgdir" cmake --install build --prefix /usr
+}
